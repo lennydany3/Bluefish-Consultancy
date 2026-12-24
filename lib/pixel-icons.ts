@@ -145,3 +145,48 @@ export const seabed: PixelArtData = (() => {
     ],
   } as PixelArtData;
 })();
+
+/** 5 x 7 pixel digits for the 404 page. */
+const digits: Record<string, string[]> = {
+  "4": ["a...a", "a...a", "a...a", "aaaaa", "....a", "....a", "....a"],
+  "0": [".aaa.", "a...a", "a...a", "a...a", "a...a", "a...a", ".aaa."],
+};
+
+/**
+ * Big pixel "404": white digits with a soft blue drop shadow one pixel
+ * down and to the right, like the rest of the site's pixel art.
+ */
+export const notFoundDigits: PixelArtData = (() => {
+  const text = "404";
+  const gap = 2;
+  const W = text.length * 5 + (text.length - 1) * gap + 1;
+  const H = 8;
+  const on = new Set<string>();
+  [...text].forEach((ch, i) => {
+    digits[ch].forEach((row, y) => {
+      [...row].forEach((c, x) => {
+        if (c === "a") on.add(`${i * (5 + gap) + x},${y}`);
+      });
+    });
+  });
+  let face = "";
+  let shadow = "";
+  for (const key of on) {
+    const [x, y] = key.split(",").map(Number);
+    face += `M${x} ${y}h1v1h-1z`;
+    if (!on.has(`${x + 1},${y + 1}`)) shadow += `M${x + 1} ${y + 1}h1v1h-1z`;
+  }
+  return {
+    viewBox: `0 0 ${W} ${H}`,
+    layers: [
+      ["#5A8FDD", shadow],
+      ["#FFFFFF", face],
+    ],
+  } as PixelArtData;
+})();
+
+/** Pixel question mark in a speech bubble, for the lost fish. */
+export const questionBubble = pixelGrid(
+  [".aaaaa.", "aabbbaa", "aaaabaa", "aaabbaa", "aaabaaa", "aaaaaaa", "aaabaaa", ".aaaaa.", "..a....", ".a....."],
+  { a: "#FFFFFF", b: "#1F4E9E" },
+);

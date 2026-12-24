@@ -2297,6 +2297,190 @@ html[data-intro="skip"] .intro {
   }
 }
 
+
+/* ---------- 404 page ---------- */
+.nf {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 24px clamp(170px, 22vh, 260px);
+  background: var(--gradient-sea);
+  color: #ffffff;
+  text-align: center;
+}
+.nf-inner {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.nf-art {
+  position: relative;
+  width: min(420px, 78vw);
+}
+.nf-digits {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: nf-in 0.9s var(--ease-out) backwards, nf-float 6s var(--ease-in-out) 0.9s infinite;
+}
+@keyframes nf-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+}
+@keyframes nf-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+/* The lost fish swims back and forth under the digits, asking "?" */
+.nf-fish {
+  position: absolute;
+  left: 0;
+  bottom: -64px;
+  width: 80px;
+  animation: nf-swim 9s var(--ease-in-out) infinite;
+}
+.nf-fish-svg {
+  display: block;
+  width: 80px;
+  height: auto;
+  animation: small-bob 2.4s var(--ease-in-out) infinite;
+}
+.nf-bubble {
+  position: absolute;
+  left: -30px;
+  top: -52px;
+  width: 30px;
+  height: auto;
+  animation: nf-ask 9s var(--ease-in-out) infinite;
+}
+@keyframes nf-swim {
+  0% { transform: translateX(calc(min(420px, 78vw) - 80px)) scaleX(1); }
+  45% { transform: translateX(0) scaleX(1); }
+  50% { transform: translateX(0) scaleX(-1); }
+  95% { transform: translateX(calc(min(420px, 78vw) - 80px)) scaleX(-1); }
+  100% { transform: translateX(calc(min(420px, 78vw) - 80px)) scaleX(1); }
+}
+@keyframes nf-ask {
+  0%, 38%, 100% { opacity: 0; transform: translateY(6px) scale(0.6); }
+  44%, 52% { opacity: 1; transform: none; }
+  58% { opacity: 0; transform: translateY(-6px); }
+}
+.nf-eyebrow {
+  margin: 104px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blue-100);
+  animation: rise-in 0.9s var(--ease-out) 0.15s backwards;
+}
+.nf-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  animation: rise-in 0.9s var(--ease-out) 0.25s backwards;
+}
+.nf-text {
+  margin: 18px 0 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #eaf1fc;
+  animation: rise-in 0.9s var(--ease-out) 0.35s backwards;
+}
+.nf-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 28px;
+  animation: rise-in 0.9s var(--ease-out) 0.45s backwards;
+}
+.nf .hero-wave {
+  animation: none;
+}
+@media (min-width: 641px) and (max-height: 860px) {
+  .nf {
+    padding: 120px 24px 150px;
+  }
+  .nf-art {
+    width: min(300px, 78vw);
+  }
+  .nf-fish {
+    bottom: -52px;
+  }
+  @keyframes nf-swim {
+    0% { transform: translateX(calc(min(300px, 78vw) - 80px)) scaleX(1); }
+    45% { transform: translateX(0) scaleX(1); }
+    50% { transform: translateX(0) scaleX(-1); }
+    95% { transform: translateX(calc(min(300px, 78vw) - 80px)) scaleX(-1); }
+    100% { transform: translateX(calc(min(300px, 78vw) - 80px)) scaleX(1); }
+  }
+  .nf-eyebrow {
+    margin-top: 76px;
+  }
+  .nf-title {
+    font-size: clamp(36px, 4.4vw, 52px);
+  }
+  .nf-actions {
+    margin-top: 24px;
+  }
+  .nf .wave-bottom {
+    bottom: -90px;
+  }
+}
+@media (max-width: 640px) {
+  .nf {
+    padding: 116px 24px 150px;
+  }
+  .nf-fish {
+    bottom: -52px;
+    width: 56px;
+  }
+  .nf-fish-svg {
+    width: 56px;
+  }
+  @keyframes nf-swim {
+    0% { transform: translateX(calc(78vw - 56px)) scaleX(1); }
+    45% { transform: translateX(0) scaleX(1); }
+    50% { transform: translateX(0) scaleX(-1); }
+    95% { transform: translateX(calc(78vw - 56px)) scaleX(-1); }
+    100% { transform: translateX(calc(78vw - 56px)) scaleX(1); }
+  }
+  .nf-eyebrow {
+    margin-top: 84px;
+  }
+  .nf-text {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-digits,
+  .nf-fish,
+  .nf-fish-svg,
+  .nf-bubble,
+  .nf-eyebrow,
+  .nf-title,
+  .nf-text,
+  .nf-actions {
+    animation: none;
+  }
+  .nf-bubble {
+    opacity: 1;
+  }
+}
+
 /* ==================================================================
    Scroll motion
    ================================================================== */
