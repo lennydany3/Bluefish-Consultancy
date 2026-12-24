@@ -1,0 +1,29 @@
+import { claims } from "@/lib/site-content";
+import { PillButton } from "./PillButton";
+import { PixelArt } from "./PixelArt";
+import { SectionHeading } from "./SectionHeading";
+
+export function PfClaims() {
+  return (
+    <section className="sec claims">
+      <div className="two">
+        <div className="claims-intro">
+          <SectionHeading className="claims-title" muted="We work on the difficult ones." mutedOnNewLine>
+            PF claim stuck?
+          </SectionHeading>
+          <PillButton href="#contact" variant="blue">
+            Tell us about your case
+          </PillButton>
+        </div>
+        <ul className="claims-list">
+          {claims.map((claim) => (
+            <li key={claim.label} className="row">
+              <PixelArt art={claim.icon} width={144} height={56} className="row-icon" />
+              <span>{claim.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
