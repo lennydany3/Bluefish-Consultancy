@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { founder } from "@/lib/site-content";
 import { founderOverlay, founderSparkle } from "@/lib/pixel-art";
 import { reveal } from "@/lib/reveal";
@@ -6,7 +7,7 @@ import { ArrowIcon } from "./ArrowIcon";
 import { PixelArt, ResponsivePixelArt } from "./PixelArt";
 import { SectionHeading } from "./SectionHeading";
 
-export function About() {
+export function About({ showLink = true }: { showLink?: boolean }) {
   return (
     <section id="about" className="sec about">
       <div className="two">
@@ -41,11 +42,13 @@ export function About() {
           <p className="about-text" {...reveal("up", 0.15)}>
             {founder.bio}
           </p>
-          <div {...reveal("up", 0.25)}>
-            <a href="#about" className="arrow-link">
-              About Bluefish <ArrowIcon color="#1F4E9E" />
-            </a>
-          </div>
+          {showLink ? (
+            <div {...reveal("up", 0.25)}>
+              <Link href="/about-us" className="arrow-link">
+                About Bluefish <ArrowIcon color="#1F4E9E" />
+              </Link>
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

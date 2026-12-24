@@ -27,6 +27,10 @@ export function Hero() {
       <div className="hero-inner">
         <div className="hero-frame">
           <div className="hero-copy">
+            <p className="hero-eyebrow hero-rise" style={{ animationDelay: "calc(var(--intro) + 0.05s)" }}>
+              <span className="hero-eyebrow-px" aria-hidden="true" />
+              {hero.eyebrow}
+            </p>
             <h1 className="hero-title">
               {hero.titleLines.map((line, i) => (
                 <span key={line} className="hero-title-line line-mask">

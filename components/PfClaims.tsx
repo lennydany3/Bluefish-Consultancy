@@ -1,4 +1,7 @@
+import Link from "next/link";
 import { claims } from "@/lib/site-content";
+import { whatsappLink } from "@/lib/whatsapp";
+import { ArrowIcon } from "./ArrowIcon";
 import { reveal } from "@/lib/reveal";
 import { PillButton } from "./PillButton";
 import { PixelArt } from "./PixelArt";
@@ -12,10 +15,13 @@ export function PfClaims() {
           <SectionHeading className="claims-title" muted="We work on the difficult ones." mutedOnNewLine>
             PF claim stuck?
           </SectionHeading>
-          <div {...reveal("up", 0.2)}>
-            <PillButton href="#contact" variant="blue">
+          <div className="claims-actions" {...reveal("up", 0.2)}>
+            <PillButton href={whatsappLink("claim")} variant="blue" external>
               Tell us about your case
             </PillButton>
+            <Link href="/services/pf-claim-problems" className="arrow-link">
+              How we fix stuck claims <ArrowIcon color="#1F4E9E" />
+            </Link>
           </div>
         </div>
         {/* The top rule draws across, then each row slides in. */}

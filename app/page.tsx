@@ -1,27 +1,31 @@
+import type { Metadata } from "next";
 import { About } from "@/components/About";
-import { BackToTop } from "@/components/BackToTop";
 import { Contact } from "@/components/Contact";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { HowItWorks } from "@/components/HowItWorks";
 import { IntroLoader } from "@/components/IntroLoader";
+import { JsonLd } from "@/components/JsonLd";
 import { PfClaims } from "@/components/PfClaims";
-import { ScrollReveal } from "@/components/ScrollReveal";
 import { Services } from "@/components/Services";
-import { SmoothScroll } from "@/components/SmoothScroll";
 import { Stats } from "@/components/Stats";
+import { pageMetadata } from "@/lib/page-metadata";
+import { businessJsonLd } from "@/lib/structured-data";
+
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: "PF & ESI Consultants in Chennai | Bluefish Consultancy",
+  description:
+    "Bluefish Consultancy handles PF, ESI, payroll and labour law compliance for businesses in Chennai and across India, including stuck PF claims. Call +91 97104 05200.",
+});
 
 // A Server Component: the whole page is rendered to HTML on the server.
-// Small client pieces add behaviour on top: SmoothScroll, ScrollReveal,
-// BackToTop, HeaderShell (scroll state), MobileMenu and HeroParallax.
+// The header, footer and client behaviour come from app/layout.tsx.
 export default function Home() {
   return (
-    <div id="top" className="site">
+    <>
       <IntroLoader />
-      <div className="scroll-progress" aria-hidden="true" />
-      <Header />
       <main>
+        <JsonLd data={businessJsonLd({ withFounder: true })} />
         <Hero />
         <Stats />
         <Services />
@@ -30,10 +34,6 @@ export default function Home() {
         <HowItWorks />
         <Contact />
       </main>
-      <Footer />
-      <BackToTop />
-      <SmoothScroll />
-      <ScrollReveal />
-    </div>
+    </>
   );
 }

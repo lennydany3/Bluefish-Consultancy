@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
@@ -33,10 +34,13 @@ function countUp(el: HTMLElement) {
  * without JavaScript everything simply shows.
  */
 export function ScrollReveal() {
+  // Runs again on every page change, for the new page's elements.
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-revealed])"));
 
     if (reduced || !("IntersectionObserver" in window)) {
       elements.forEach((el) => el.setAttribute("data-revealed", ""));
@@ -85,7 +89,7 @@ export function ScrollReveal() {
       observer.disconnect();
       visibility.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

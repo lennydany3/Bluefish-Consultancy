@@ -1,5 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { contact, navLinks } from "@/lib/site-content";
+import Link from "next/link";
+import { contact, mapsHref, navLinks } from "@/lib/site-content";
+import { serviceContent } from "@/lib/services-content";
 import { footerIcons, seabed } from "@/lib/pixel-icons";
 import { smallFish } from "@/lib/pixel-art";
 import { reveal } from "@/lib/reveal";
@@ -7,8 +9,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { PillButton } from "./PillButton";
 import { PixelArt } from "./PixelArt";
-
-const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`Bluefish Consultancy, ${contact.address}`)}`;
 
 /** Fish swimming along the seabed: [lane top in px, size scale, duration s, delay s]. */
 const school = [
@@ -95,15 +95,24 @@ export function Footer() {
           <nav aria-label="Footer" className="footer-nav" {...reveal("up", 0.32)}>
             <div className="footer-label">Explore</div>
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className="footer-nav-link">
+              <Link key={link.label} href={link.href} className="footer-nav-link">
                 <span className="footer-nav-arrow">
                   <PixelArt art={footerIcons.arrow} width={14} height={10} />
                 </span>
                 <span className="footer-nav-text">{link.label}</span>
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
+
+        <nav aria-label="Services" className="footer-services" {...reveal("up")}>
+          <span className="footer-label">Services</span>
+          {serviceContent.map((s) => (
+            <Link key={s.slug} href={s.path} className="footer-link">
+              {s.name}
+            </Link>
+          ))}
+        </nav>
 
         <div className="footer-bottom">
           <span>© Bluefish Consultancy. All rights reserved.</span>

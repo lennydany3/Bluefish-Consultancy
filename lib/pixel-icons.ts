@@ -76,6 +76,19 @@ export const footerIcons = {
     ],
     ink,
   ),
+  chat: pixelGrid(
+    [
+      ".aaaaaa.",
+      "aaaaaaaa",
+      "aa....aa",
+      "aa.bb.aa",
+      "aaaaaaaa",
+      ".aaaaaa.",
+      ".aa.....",
+      "aa......",
+    ],
+    ink,
+  ),
   arrow: pixelGrid(
     [
       "...a...",

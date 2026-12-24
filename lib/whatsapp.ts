@@ -22,6 +22,19 @@ export const whatsappMessages = {
     "Thank you.",
   ].join("\n"),
 
+  /** "Tell us about your case" on the PF claims section. */
+  claim: [
+    "Hello Bluefish Consultancy,",
+    "",
+    "My PF claim is stuck or rejected and I would like help.",
+    "",
+    "Name: ",
+    "UAN: ",
+    "What happened (rejection message or claim status): ",
+    "",
+    "Thank you.",
+  ].join("\n"),
+
   /** "Let's chat" button in the header. */
   chat: [
     "Hi Bluefish team,",

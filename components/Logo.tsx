@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { CSSProperties } from "react";
 import { logoMark, logoViewBox, logoWordmark } from "@/lib/logo";
 
@@ -21,7 +22,7 @@ type LogoProps = {
 export function Logo({ tone = "dark", width = 166 }: LogoProps) {
   const light = tone === "light";
   return (
-    <a href="#top" className={`logo logo-${tone}`} aria-label="Bluefish Consultancy, back to top">
+    <Link href="/" className={`logo logo-${tone}`} aria-label="Bluefish Consultancy, home">
       <svg width={width} height={(width * 30) / 166} viewBox={logoViewBox} aria-hidden="true" className="logo-svg">
         <g shapeRendering="crispEdges" className="logo-mark">
           {logoMark.map(([x, y, w, h, fill]) => (
@@ -39,6 +40,6 @@ export function Logo({ tone = "dark", width = 166 }: LogoProps) {
         </g>
         <path className="logo-word" fill={light ? "#FFFFFF" : logoWordmark.fill} d={logoWordmark.d} />
       </svg>
-    </a>
+    </Link>
   );
 }

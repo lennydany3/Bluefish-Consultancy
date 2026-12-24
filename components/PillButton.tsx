@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon } from "./ArrowIcon";
 
@@ -10,18 +11,27 @@ type PillButtonProps = {
   external?: boolean;
 };
 
-/** Rounded call-to-action link with an arrow in a circle. */
+/** Rounded call-to-action link with an arrow in a circle. Site pages use client-side navigation. */
 export function PillButton({ href, children, variant = "light", external = false }: PillButtonProps) {
-  return (
-    <a
-      href={href}
-      className={`pill pill-${variant}`}
-      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-    >
+  const className = `pill pill-${variant}`;
+  const content = (
+    <>
       {children}
       <span className="pill-dot">
         <ArrowIcon color={variant === "light" ? "#FFFFFF" : "#0B1B4A"} />
       </span>
+    </>
+  );
+  if (href.startsWith("/") && !external) {
+    return (
+      <Link href={href} className={className}>
+        {content}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={className} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {content}
     </a>
   );
 }

@@ -24,7 +24,7 @@ export function Services() {
         </div>
         <div className="cta-bar" {...reveal("up", 0.15)}>
           <p className="cta-bar-text">Not sure what you need? Talk to us first.</p>
-          <PillButton href="#contact" variant="blue">
+          <PillButton href="/contact" variant="blue">
             Get in touch
           </PillButton>
         </div>

@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { NavLink } from "@/lib/site-content";
 import { menuIcon, type PixelArtData } from "@/lib/pixel-art";
 import { PixelArt } from "./PixelArt";
 
-type MobileMenuProps = { links: readonly NavLink[]; cta: NavLink };
+type MobileMenuProps = { links: readonly NavLink[]; cta: { label: string; href: string } };
 
 const closeIcon: PixelArtData = {
   viewBox: "0 0 5 5",
@@ -64,9 +65,9 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
       {open ? (
         <div ref={menuRef} id={menuId} className="mobile-menu">
           {links.map((link) => (
-            <a key={link.label} href={link.href} onClick={close} className="mobile-link" data-section={link.href.slice(1)}>
+            <Link key={link.label} href={link.href} onClick={close} className="mobile-link" data-section={link.section}>
               <span className="mobile-link-text">{link.label}</span>
-            </a>
+            </Link>
           ))}
           <a href={cta.href} onClick={close} className="mobile-link mobile-cta" target="_blank" rel="noopener noreferrer">
             <span className="mobile-link-text">{cta.label}</span>
