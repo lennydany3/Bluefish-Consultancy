@@ -4,7 +4,7 @@
  */
 
 /** Country code + number, digits only (wa.me format). */
-export const WHATSAPP_NUMBER = "919043556745";
+export const WHATSAPP_NUMBER = "919710405200";
 
 export const whatsappMessages = {
   /** "Book a free consultation" buttons. */
