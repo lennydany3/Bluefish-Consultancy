@@ -53,7 +53,7 @@ export function ScrollReveal() {
       },
       { rootMargin: "200px 0px" },
     );
-    document.querySelectorAll("main > section").forEach((section) => visibility.observe(section));
+    document.querySelectorAll("main > section, footer").forEach((section) => visibility.observe(section));
 
     const reveal = (el: HTMLElement) => {
       el.setAttribute("data-revealed", "");
