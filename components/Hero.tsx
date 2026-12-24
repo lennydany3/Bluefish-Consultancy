@@ -1,4 +1,5 @@
 import { hero } from "@/lib/site-content";
+import { whatsappLink } from "@/lib/whatsapp";
 import { heroWave } from "@/lib/pixel-art";
 import { HeroParallax } from "./HeroParallax";
 import { HeroParticles } from "./HeroParticles";
@@ -50,7 +51,9 @@ export function Hero() {
               {hero.text}
             </p>
             <div className="hero-actions hero-rise" style={{ animationDelay: "calc(var(--intro) + 0.75s)" }}>
-              <PillButton href="#contact">Book a free consultation</PillButton>
+              <PillButton href={whatsappLink("consultation")} external>
+                Book a free consultation
+              </PillButton>
               <a href="#services" className="link-light">
                 See our services
               </a>

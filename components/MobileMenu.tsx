@@ -68,7 +68,7 @@ export function MobileMenu({ links, cta }: MobileMenuProps) {
               <span className="mobile-link-text">{link.label}</span>
             </a>
           ))}
-          <a href={cta.href} onClick={close} className="mobile-link mobile-cta">
+          <a href={cta.href} onClick={close} className="mobile-link mobile-cta" target="_blank" rel="noopener noreferrer">
             <span className="mobile-link-text">{cta.label}</span>
           </a>
         </div>
