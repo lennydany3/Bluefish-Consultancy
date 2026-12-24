@@ -12,11 +12,15 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    // lerp 0.12: smooth, but the page follows the wheel closely enough not
+    // to feel floaty. Touch keeps its native scrolling (fastest on phones).
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.09,
+      lerp: 0.12,
       wheelMultiplier: 1,
-      anchors: { offset: -100, duration: 1.4 },
+      smoothWheel: true,
+      syncTouch: false,
+      anchors: { offset: -100, duration: 1.2 },
     });
     return () => lenis.destroy();
   }, []);

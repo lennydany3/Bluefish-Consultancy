@@ -27,6 +27,8 @@ function countUp(el: HTMLElement) {
  * into view, by setting data-revealed (CSS does the animation). Number
  * elements marked with data-count inside them count up.
  *
+ * It also pauses looping decoration in sections that are off screen.
+ *
  * Content is only hidden once this has run (html[data-reveal-ready]), so
  * without JavaScript everything simply shows.
  */
@@ -40,6 +42,18 @@ export function ScrollReveal() {
       elements.forEach((el) => el.setAttribute("data-revealed", ""));
       return;
     }
+
+    // Sections out of view get data-offscreen, which pauses their looping
+    // decoration (fish, waves, sparkles) so it costs nothing while unseen.
+    const visibility = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          entry.target.toggleAttribute("data-offscreen", !entry.isIntersecting);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    document.querySelectorAll("main > section").forEach((section) => visibility.observe(section));
 
     const reveal = (el: HTMLElement) => {
       el.setAttribute("data-revealed", "");
@@ -67,7 +81,10 @@ export function ScrollReveal() {
     }
     root.setAttribute("data-reveal-ready", "");
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+    };
   }, []);
 
   return null;
