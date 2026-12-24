@@ -60,8 +60,10 @@ export const founder = {
   name: "Mr. Joseph Vijay Anand,",
   role: "Founder & Chief Consultant",
   bio: "Joseph has spent over 15 years working in PF, ESI and labour law advisory, helping businesses across India stay compliant.",
-  /** Put the photo in /public and set its path here, e.g. "/founder.jpg". */
-  photo: null as string | null,
+  /** Photo in /public. Set to null to show the placeholder box instead. */
+  photo: "/founder.jpg" as string | null,
+  /** Which part of the photo stays in frame when it is cropped (CSS object-position). */
+  photoFocus: "56% 30%",
 } as const;
 
 export type Step = { text: string; art: PixelArtData };

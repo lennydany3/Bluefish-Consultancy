@@ -16,10 +16,11 @@ export function About() {
             {founder.photo ? (
               <Image
                 src={founder.photo}
-                alt={founder.name.replace(/,$/, "")}
+                alt="Joseph Vijay Anand, founder of Bluefish Consultancy"
                 fill
                 sizes="(max-width: 1240px) 100vw, 560px"
-                style={{ objectFit: "cover" }}
+                className="founder-img"
+                style={{ objectFit: "cover", objectPosition: founder.photoFocus }}
               />
             ) : (
               "Founder photo"
