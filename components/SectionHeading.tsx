@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { reveal } from "@/lib/reveal";
 
 type SectionHeadingProps = {
   children: ReactNode;
@@ -11,11 +12,14 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-/** The h2 used by every section: Urbanist, with an optional muted tail. */
+/**
+ * The h2 used by every section: Urbanist, with an optional muted tail.
+ * Rises into view on scroll; the muted part follows a beat later.
+ */
 export function SectionHeading({ children, muted, mutedOnNewLine, tone = "dark", className }: SectionHeadingProps) {
   const classes = ["heading", tone === "light" && "heading-light", className].filter(Boolean).join(" ");
   return (
-    <h2 className={classes}>
+    <h2 className={classes} {...reveal("blur-up")}>
       {children}
       {muted ? (
         <>

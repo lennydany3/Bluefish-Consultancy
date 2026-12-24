@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { founder } from "@/lib/site-content";
 import { founderOverlay, founderSparkle } from "@/lib/pixel-art";
+import { reveal } from "@/lib/reveal";
 import { ArrowIcon } from "./ArrowIcon";
 import { PixelArt, ResponsivePixelArt } from "./PixelArt";
 import { SectionHeading } from "./SectionHeading";
@@ -9,7 +10,8 @@ export function About() {
   return (
     <section id="about" className="sec about">
       <div className="two">
-        <div className="founder">
+        {/* Photo unveils downwards, then the pixel overlay and sparkles pop in. */}
+        <div className="founder" {...reveal("draw")}>
           <div className="founder-photo">
             {founder.photo ? (
               <Image
@@ -35,10 +37,14 @@ export function About() {
           <SectionHeading className="about-title" muted={founder.role} mutedOnNewLine>
             {founder.name}
           </SectionHeading>
-          <p className="about-text">{founder.bio}</p>
-          <a href="#about" className="arrow-link">
-            About Bluefish <ArrowIcon color="#1F4E9E" />
-          </a>
+          <p className="about-text" {...reveal("up", 0.15)}>
+            {founder.bio}
+          </p>
+          <div {...reveal("up", 0.25)}>
+            <a href="#about" className="arrow-link">
+              About Bluefish <ArrowIcon color="#1F4E9E" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

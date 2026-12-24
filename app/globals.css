@@ -1388,6 +1388,404 @@ html[data-intro="skip"] .intro {
   }
 }
 
+/* ==================================================================
+   Scroll motion
+   ================================================================== */
+
+/* Lenis (smooth scrolling) base rules, from lenis/dist/lenis.css. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* ---------- Scroll reveals ----------
+   Elements carry data-reveal="kind" and a delay in --d. Content is hidden
+   only once ScrollReveal has run (html[data-reveal-ready]); it then gets
+   data-revealed as it enters the viewport. */
+[data-reveal] {
+  transition:
+    opacity 0.9s var(--ease-out) var(--d, 0s),
+    transform 1.1s var(--ease-out) var(--d, 0s),
+    filter 0.9s var(--ease-out) var(--d, 0s),
+    clip-path 1.2s var(--ease-in-out) var(--d, 0s);
+}
+html[data-reveal-ready] [data-reveal="up"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(36px);
+}
+html[data-reveal-ready] [data-reveal="blur-up"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(10px);
+}
+html[data-reveal-ready] [data-reveal="left"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateX(-48px);
+}
+html[data-reveal-ready] [data-reveal="right"]:not([data-revealed]) {
+  opacity: 0;
+  transform: translateX(48px);
+}
+html[data-reveal-ready] [data-reveal="scale"]:not([data-revealed]) {
+  opacity: 0;
+  transform: scale(0.94);
+}
+/* Headings: the muted tail arrives a beat after the main words. */
+.heading[data-reveal] .heading-muted {
+  display: inline;
+  transition: opacity 1s var(--ease-out) calc(var(--d, 0s) + 0.25s);
+}
+.heading[data-reveal] .heading-muted-block {
+  display: block;
+}
+html[data-reveal-ready] .heading[data-reveal]:not([data-revealed]) .heading-muted {
+  opacity: 0;
+}
+
+/* ---------- Stats: rule draws down, marker pops, number counts up ---------- */
+.stat {
+  border-left: 0;
+}
+.stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #b9c4d6;
+  transform-origin: top;
+  transition: transform 1s var(--ease-out) var(--d, 0s);
+}
+.stat-marker {
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--d, 0s) + 0.3s);
+}
+.stat-value,
+.stat-label {
+  transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.stat-value {
+  font-variant-numeric: tabular-nums;
+  transition-delay: calc(var(--d, 0s) + 0.1s);
+}
+.stat-label {
+  transition-delay: calc(var(--d, 0s) + 0.25s);
+}
+html[data-reveal-ready] .stat:not([data-revealed])::before {
+  transform: scaleY(0);
+}
+html[data-reveal-ready] .stat:not([data-revealed]) .stat-marker {
+  transform: scale(0);
+}
+html[data-reveal-ready] .stat:not([data-revealed]) .stat-value,
+html[data-reveal-ready] .stat:not([data-revealed]) .stat-label {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/* ---------- Services: cards lift and their icons hop on hover ---------- */
+.card-wrap {
+  display: flex;
+}
+.card-wrap > .card {
+  flex: 1;
+}
+.card {
+  transition:
+    transform 0.55s var(--ease-out),
+    box-shadow 0.55s var(--ease-out),
+    border-color 0.3s var(--ease-out);
+}
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--blue-300);
+  box-shadow: 0 28px 56px -18px rgba(11, 27, 74, 0.45);
+}
+.card-icon {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover .card-icon {
+  transform: translateY(-6px) rotate(-5deg) scale(1.06);
+}
+.card-title {
+  transition: color 0.3s var(--ease-out);
+}
+.card:hover .card-title {
+  color: var(--blue-700);
+}
+
+/* Section waves drift slowly side to side. */
+.wave-drift {
+  animation: wave-drift 16s var(--ease-in-out) infinite alternate;
+}
+.wave-drift-alt {
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
+}
+
+/* ---------- PF claims: rule draws across, rows slide in, rows react to hover ---------- */
+.claims-list {
+  position: relative;
+  border-top: 0;
+}
+.claims-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--navy);
+  transform-origin: left;
+  transition: transform 1.2s var(--ease-in-out);
+}
+html[data-reveal-ready] .claims-list:not([data-revealed])::before {
+  transform: scaleX(0);
+}
+.row {
+  position: relative;
+}
+.row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--blue-600);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--ease-out);
+}
+.row:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.row-icon {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.row:hover .row-icon {
+  transform: translateX(6px) scale(1.05);
+}
+.row-label {
+  transition: transform 0.5s var(--ease-out), color 0.3s var(--ease-out);
+}
+.row:hover .row-label {
+  transform: translateX(10px);
+  color: var(--blue-700);
+}
+
+/* ---------- About: photo unveils, pixels pop in, sparkles twinkle ---------- */
+.founder-photo {
+  transition: clip-path 1.3s var(--ease-in-out) var(--d, 0s);
+}
+html[data-reveal-ready] .founder:not([data-revealed]) .founder-photo {
+  clip-path: inset(0 0 100% 0);
+}
+.founder-overlay path {
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.founder-overlay path:nth-child(1) { transition-delay: 0.8s; }
+.founder-overlay path:nth-child(2) { transition-delay: 0.92s; }
+.founder-overlay path:nth-child(3) { transition-delay: 1.04s; }
+.founder-overlay path:nth-child(4) { transition-delay: 1.16s; }
+html[data-reveal-ready] .founder:not([data-revealed]) .founder-overlay path {
+  opacity: 0;
+  transform: translate(1px, 1px);
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.founder-sparkle path {
+  animation: twinkle 2.8s var(--ease-in-out) infinite;
+}
+.founder-sparkle path:nth-child(2) { animation-delay: -0.7s; }
+.founder-sparkle path:nth-child(3) { animation-delay: -1.4s; }
+.founder-sparkle path:nth-child(4) { animation-delay: -2.1s; }
+.founder-sparkle {
+  transition: opacity 0.8s var(--ease-out) 1.2s;
+}
+html[data-reveal-ready] .founder:not([data-revealed]) .founder-sparkle {
+  opacity: 0;
+}
+.arrow-link svg {
+  transition: transform 0.4s var(--ease-out);
+}
+.arrow-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- How it works: pixel art builds up colour by colour ---------- */
+.step-art path {
+  transition: opacity 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+}
+.step-art path:nth-child(1) { transition-delay: calc(var(--d, 0s) + 0s); }
+.step-art path:nth-child(2) { transition-delay: calc(var(--d, 0s) + 0.12s); }
+.step-art path:nth-child(3) { transition-delay: calc(var(--d, 0s) + 0.24s); }
+.step-art path:nth-child(4) { transition-delay: calc(var(--d, 0s) + 0.36s); }
+.step-art path:nth-child(5) { transition-delay: calc(var(--d, 0s) + 0.48s); }
+html[data-reveal-ready] .step:not([data-revealed]) .step-art path {
+  opacity: 0;
+  transform: translateY(0.8px);
+}
+.step-text {
+  transition: opacity 0.8s var(--ease-out) calc(var(--d, 0s) + 0.45s), transform 0.9s var(--ease-out) calc(var(--d, 0s) + 0.45s);
+}
+html[data-reveal-ready] .step:not([data-revealed]) .step-text {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.step-art {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.step:hover .step-art {
+  transform: translateY(-6px);
+}
+
+/* ---------- Contact: the school swims in, then bobs along ---------- */
+.school-lead,
+.small-fish {
+  transition: opacity 0.9s var(--ease-out), transform 1.4s var(--ease-out);
+}
+.school-lead {
+  transition-delay: var(--d, 0s);
+}
+.small-fish {
+  display: flex;
+  transition-delay: calc(var(--d, 0s) + 0.35s + var(--i) * 0.08s);
+}
+html[data-reveal-ready] .school:not([data-revealed]) .school-lead {
+  opacity: 0;
+  transform: translateX(-140px);
+}
+html[data-reveal-ready] .school:not([data-revealed]) .small-fish {
+  opacity: 0;
+  transform: translateX(-90px);
+}
+@keyframes school-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-1.5deg); }
+}
+@keyframes small-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.school-big {
+  animation: school-bob 5s var(--ease-in-out) infinite;
+}
+.small-fish svg {
+  animation: small-bob 2.4s var(--ease-in-out) calc(var(--i) * -0.35s) infinite;
+}
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    z-index: 60;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-600), var(--blue-300), #ffffff);
+    transform-origin: left;
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  /* Scroll-linked parallax: as the hero leaves, the copy rises and fades
+     while the fish sinks more slowly. */
+  .hero-copy {
+    animation: hero-copy-out linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes hero-copy-out {
+    to { translate: 0 -90px; opacity: 0.15; }
+  }
+  .fish {
+    animation: fish-sink linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes fish-sink {
+    to { translate: 0 150px; scale: 0.92; }
+  }
+}
+
+/* ---------- Back to top ---------- */
+.to-top,
+.to-top:hover {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 24px;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--blue-600);
+  color: #ffffff;
+  /* light ring + pixel shadow so it reads on white and navy sections alike */
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), 4px 4px 0 var(--blue-300);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition:
+    opacity 0.4s var(--ease-out),
+    transform 0.5s var(--ease-out),
+    box-shadow 0.4s var(--ease-out),
+    background-color 0.3s var(--ease-out);
+}
+.to-top[data-show] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.to-top[data-show]:hover {
+  background: var(--blue-700);
+  transform: translate(-2px, -2px);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5), 6px 6px 0 var(--blue-300);
+}
+@keyframes arrow-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+.to-top:hover svg {
+  animation: arrow-hop 0.9s var(--ease-in-out) infinite;
+}
+@media (max-width: 640px) {
+  .to-top,
+  .to-top:hover {
+    right: 16px;
+    bottom: 16px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1434,6 +1832,26 @@ html[data-intro="skip"] .intro {
   .bubble,
   .particle {
     display: none;
+  }
+  [data-reveal],
+  [data-reveal] *,
+  .card,
+  .card-icon,
+  .row::after,
+  .row-icon,
+  .row-label,
+  .to-top {
+    transition: none !important;
+  }
+  .wave-drift,
+  .school-big,
+  .small-fish svg,
+  .founder-sparkle path,
+  .scroll-progress,
+  .hero-copy,
+  .fish,
+  .to-top:hover svg {
+    animation: none !important;
   }
   .fish,
   .hero-particles {

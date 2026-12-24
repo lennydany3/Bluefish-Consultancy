@@ -1,15 +1,24 @@
 import type { Service } from "@/lib/site-content";
 import { cardCorner } from "@/lib/pixel-art";
+import { reveal } from "@/lib/reveal";
 import { PixelArt } from "./PixelArt";
 
-/** Service card; a pixel corner appears on hover (CSS only). */
-export function ServiceCard({ title, text, icon }: Service) {
+type ServiceCardProps = Service & { delay?: number };
+
+/**
+ * Service card. Rises in on scroll; on hover it lifts, its icon hops and a
+ * pixel corner appears. The reveal sits on a wrapper so its delay never
+ * slows the hover.
+ */
+export function ServiceCard({ title, text, icon, delay = 0 }: ServiceCardProps) {
   return (
-    <article className="card">
-      <PixelArt art={cardCorner} width={64} height={40} className="card-corner" layerClassName="gp" />
-      <PixelArt art={icon} width={64} height={64} />
-      <h3 className="card-title">{title}</h3>
-      <p className="card-text">{text}</p>
-    </article>
+    <div className="card-wrap" {...reveal("up", delay)}>
+      <article className="card">
+        <PixelArt art={cardCorner} width={64} height={40} className="card-corner" layerClassName="gp" />
+        <PixelArt art={icon} width={64} height={64} className="card-icon" />
+        <h3 className="card-title">{title}</h3>
+        <p className="card-text">{text}</p>
+      </article>
+    </div>
   );
 }

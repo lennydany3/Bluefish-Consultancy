@@ -1,4 +1,5 @@
 import { claims } from "@/lib/site-content";
+import { reveal } from "@/lib/reveal";
 import { PillButton } from "./PillButton";
 import { PixelArt } from "./PixelArt";
 import { SectionHeading } from "./SectionHeading";
@@ -11,15 +12,18 @@ export function PfClaims() {
           <SectionHeading className="claims-title" muted="We work on the difficult ones." mutedOnNewLine>
             PF claim stuck?
           </SectionHeading>
-          <PillButton href="#contact" variant="blue">
-            Tell us about your case
-          </PillButton>
+          <div {...reveal("up", 0.2)}>
+            <PillButton href="#contact" variant="blue">
+              Tell us about your case
+            </PillButton>
+          </div>
         </div>
-        <ul className="claims-list">
-          {claims.map((claim) => (
-            <li key={claim.label} className="row">
+        {/* The top rule draws across, then each row slides in. */}
+        <ul className="claims-list" {...reveal("draw")}>
+          {claims.map((claim, i) => (
+            <li key={claim.label} className="row" {...reveal("right", 0.12 + i * 0.09)}>
               <PixelArt art={claim.icon} width={144} height={56} className="row-icon" />
-              <span>{claim.label}</span>
+              <span className="row-label">{claim.label}</span>
             </li>
           ))}
         </ul>

@@ -10,8 +10,8 @@ export function Stats() {
           We take the complexity out of compliance
         </SectionHeading>
         <div className="stats-grid">
-          {stats.map((stat) => (
-            <StatItem key={stat.label} {...stat} />
+          {stats.map((stat, i) => (
+            <StatItem key={stat.label} {...stat} delay={0.1 + i * 0.12} />
           ))}
         </div>
       </div>

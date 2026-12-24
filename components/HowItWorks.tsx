@@ -1,4 +1,5 @@
 import { howItWorks } from "@/lib/site-content";
+import { reveal } from "@/lib/reveal";
 import { PixelArt } from "./PixelArt";
 import { SectionHeading } from "./SectionHeading";
 
@@ -9,7 +10,8 @@ export function HowItWorks() {
         <SectionHeading>How it works</SectionHeading>
         <ol className="steps-list">
           {howItWorks.map((step, i) => (
-            <li key={step.text}>
+            // Each step's pixel art builds up colour by colour, then its text rises.
+            <li key={step.text} className="step" {...reveal("draw", i * 0.18)}>
               <PixelArt art={step.art} width={288} height={144} className="step-art" />
               <p className="step-text">
                 <span className="step-number">{i + 1}.</span>
