@@ -472,9 +472,13 @@
 }
 
 /* ---------- Hero ---------- */
+/* The hero fills exactly one screen: copy and fish are centred in the
+   space between the fixed navbar and the wave along the bottom. */
 .hero {
   position: relative;
-  height: 860px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 660px;
   background: var(--gradient-sea);
   overflow: hidden;
 }
@@ -487,18 +491,25 @@
 }
 .hero-frame {
   position: relative;
+  box-sizing: border-box;
   height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  /* top: clears the navbar; bottom: keeps the copy above the wave */
+  padding: 112px 0 clamp(140px, 22vh, 250px);
 }
 .hero-copy {
   position: relative;
   z-index: 1;
-  padding-top: 152px;
 }
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 300;
-  font-size: 76px;
+  /* full size on tall screens, a little smaller on short laptop screens */
+  font-size: clamp(54px, 7.4vh, 76px);
   line-height: 1.1;
   letter-spacing: -0.025em;
   color: #ffffff;
@@ -551,12 +562,11 @@
 }
 .fish {
   display: block;
+  flex: none;
   aspect-ratio: 28 / 15;
-  position: absolute;
-  top: 220px;
-  right: 0;
-  width: 560px;
-  height: 300px;
+  position: relative;
+  width: min(560px, 42vw, 60vh);
+  height: auto;
 }
 
 /* ---------- Intro loader ---------- */
@@ -1395,16 +1405,23 @@ html[data-intro="skip"] .intro {
   }
   .hero {
     height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .hero-frame {
+    display: block;
+    height: auto;
+    padding: 0;
   }
   .hero-copy {
     padding-top: 120px;
   }
   .fish {
-    position: static;
+    position: relative;
     width: 100%;
-    max-width: 560px;
+    max-width: min(560px, 40vh);
     height: auto;
-    margin: 48px 0 300px;
+    margin: 40px 0 clamp(150px, 17vh, 300px);
   }
   .fish-svg {
     height: auto;
@@ -1476,7 +1493,7 @@ html[data-intro="skip"] .intro {
   .fish {
     width: 280px;
     height: 150px;
-    margin: 56px auto 170px;
+    margin: 36px auto 120px;
   }
 
   .heading {
